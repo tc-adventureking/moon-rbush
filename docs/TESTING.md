@@ -2,11 +2,11 @@
 
 ## 已验证环境
 
-- `moon 0.1.20261104`（940aa18）与 `moonc v0.10.20+65efd5b93`。
+- `moon 0.1.20261126`（ccd306a）与 `moonc v1.0.0-rc1+3c0520448`，配套 core 使用相同的 RC 构建版本。
 - wasm-gc、wasm、JavaScript、native 四后端均通过构建与测试；JavaScript 实测 Node.js 26.13.1，native 需要 C 工具链。
-- 22 项公开测试、三个完整消费者场景。独立工作区接入及公开错误处理已实测。
+- 每个后端执行 23 项测试和三个可运行示例。公开 API 回归另行覆盖一批矩形解码到第二项失败时，原树仍可查询、重新恢复和修改。
 
-[GitHub 源码仓库的 CI 配置](https://github.com/tc-adventureking/moon-rbush/blob/main/.github/workflows/ci.yml)固定上述编译器/core 版本与 Node.js 版本，构建、测试并执行三个场景，另设上游 oracle 复现任务。配置中的工具安装 actions 固定到具体提交。
+CI 固定上述编译器、core 与 Node.js 版本。每个后端执行静态检查、构建、测试和三个示例；另外检查格式、公开接口文件与上游对照数据。[工作流](https://github.com/tc-adventureking/moon-rbush/blob/main/.github/workflows/ci.yml)
 
 ## 发布包与源码仓库
 
@@ -17,6 +17,7 @@
 ## 本地执行
 
 ```bash
+moon check --target wasm-gc --deny-warn
 moon build --target wasm-gc
 moon test --target wasm-gc
 moon test --target wasm
@@ -28,7 +29,7 @@ moon run examples/editor
 moon fmt --check
 ```
 
-按目标构建可将第一条命令的 `wasm-gc` 换成 `wasm`、`js` 或 `native`；示例同样可加 `--target`。基础测试使用已检入的 oracle 数据，无需联网或安装 npm 依赖。
+按目标检查和构建时，可将 `wasm-gc` 换成 `wasm`、`js` 或 `native`。示例同样可加 `--target`。基础测试使用已检入的 oracle 数据，无需联网或安装 npm 依赖。
 
 ## 独立上游 oracle
 

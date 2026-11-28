@@ -5,7 +5,7 @@
 在已有 MoonBit 项目根目录运行：
 
 ```bash
-moon add tc-adventureking/rbush@0.1.0
+moon add tc-adventureking/rbush@0.2.0
 ```
 
 无需检出本仓库，也无需 `moon.work` 或本地依赖覆盖。
@@ -23,7 +23,7 @@ version = "0.1.0"
 
 ```bash
 cd consumer
-moon add tc-adventureking/rbush@0.1.0
+moon add tc-adventureking/rbush@0.2.0
 ```
 
 添加后 `moon.mod` 包含模块依赖：
@@ -31,14 +31,14 @@ moon add tc-adventureking/rbush@0.1.0
 ```moonbit
 name = "local/consumer"
 version = "0.1.0"
-import { "tc-adventureking/rbush@0.1.0" }
+import { "tc-adventureking/rbush@0.2.0" }
 ```
 
 `consumer/moon.pkg` 声明使用的包：
 
 ```moonbit
 import { "tc-adventureking/rbush" }
-options("is-main": true)
+pkgtype(kind: "executable")
 ```
 
 `consumer/main.mbt`：
@@ -94,9 +94,9 @@ members = [".", "../moon-rbush"]
 
 其他三个文件沿用最小消费者配置。工作区成员会从本地源码解析；验证已发布包时应移除这份 `moon.work`，使用正常注册表解析。
 
-## 源码版矩形 JSON 交换
+## 矩形 JSON 交换
 
-接入仓库源码后，在消费包的 `moon.pkg` 中同时导入 `moonbitlang/core/json`。以下函数读取只有矩形条目的 RBush 快照，再导出同样的原始根节点格式。`capacity` 传入原树容量。
+从 0.2.0 起，消费包可以直接读写普通矩形快照。在 `moon.pkg` 中同时导入 `moonbitlang/core/json`。以下函数读取只有矩形条目的 RBush 快照，再导出同样的原始根节点格式。`capacity` 传入原树容量。
 
 ```moonbit
 fn reexport_snapshot(text : String, capacity : Int32) -> String raise {

@@ -17,7 +17,7 @@
 | `clear()` | `tree.clear() -> Unit` |
 | `toJSON()` | `tree.to_json(encode: (T)->Json) -> Json` |
 | `fromJSON(data)` | `tree.restore(json, decode)`；或 `RBush::from_json(json, to_bbox, decode, max_entries?=9, compare_min_x?, compare_min_y?)`，均可抛出 `Error` |
-| 普通矩形对象的 `minX`、`minY`、`maxX`、`maxY` | 仓库源码中可直接用 `BBox::from_json` 校验和读取，或用 `BBox::to_json` 导出 |
+| 普通矩形对象的 `minX`、`minY`、`maxX`、`maxY` | 用 `BBox::from_json` 校验和读取，或用 `BBox::to_json` 导出（0.2.0 起） |
 
 完整签名见 [pkg.generated.mbti](../pkg.generated.mbti)。修改方法不返回可链式调用的树：插入、装载、清空和恢复返回 `Unit`，删除返回是否移除一项。
 
@@ -53,7 +53,7 @@
 
 解码器签名为 `(Json) -> T raise Error`；纯函数或抛出具体错误类型的函数可包在 lambda 中传入。调用方负责 id 等载荷自身的 JSON 校验。解码器错误、无效载荷框或结构校验错误均不会替换原树。
 
-只索引普通矩形时，仓库源码可用 `BBox::from_json` 和 `BBox::to_json` 作为载荷编解码器。读入时检查四个字段及有限、有序坐标，无效记录报 `InvalidBBox`。额外字段由应用自己的编解码器负责。参见[源码接入示例](USAGE.md#源码版矩形-json-交换)。
+只索引普通矩形时，可用 `BBox::from_json` 和 `BBox::to_json` 作为载荷编解码器。读入时检查四个字段及有限、有序坐标，无效记录报 `InvalidBBox`。额外字段由应用自己的编解码器负责。[矩形 JSON 交换示例](USAGE.md#矩形-json-交换)
 
 恢复先构建新拓扑，再替换根，检查：
 

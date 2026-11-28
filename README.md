@@ -9,22 +9,26 @@
 - **查询与批装载**：`all`、剪枝 `search`、提前退出的 `collides`；OMT 批量构建、STLT 非空树合并及小批量插入。
 - **JSON 快照**：保留上游原始根节点格式与完整拓扑，自定义载荷编解码，恢复前严格校验，失败时保留原树。
 
-仓库源码也提供普通矩形的 JSON 编解码，可直接交换上游坐标字段。用法见[源码版矩形 JSON 交换](docs/USAGE.md#源码版矩形-json-交换)。
+普通矩形可用 `BBox::from_json` 和 `BBox::to_json` 读写上游的四个坐标字段。[矩形 JSON 交换示例](docs/USAGE.md#矩形-json-交换)
 
 适用于地图视口、游戏碰撞候选和编辑器框选；不包含精确形状碰撞、经度环绕、最近邻查询或并发修改。
 
 ## 安装与使用
 
-在 MoonBit 项目中安装：
+需要 `moonc 1.0.0-rc1` 或更高版本。安装 [MoonBit 工具链](https://www.moonbitlang.com/download/) 后，可用 `moon version --all` 查看编译器版本。从空目录开始：
 
 ```bash
-moon add tc-adventureking/rbush@0.1.0
+mkdir rbush-demo
+cd rbush-demo
+echo 'name = "local/rbush-demo"' > moon.mod
+moon add tc-adventureking/rbush@0.2.0
 ```
 
-在消费者的 `moon.pkg` 中导入：
+在同一目录创建 `moon.pkg`：
 
 ```moonbit
 import { "tc-adventureking/rbush" }
+pkgtype(kind: "executable")
 ```
 
 消费者的 `main.mbt`：
@@ -40,7 +44,7 @@ fn main {
 }
 ```
 
-`try!` 用于这里已知合法的固定输入；应用应处理 `RBushError` 和载荷解码错误。默认删除使用 MoonBit 值相等；移动条目须先用旧坐标删除，再插入新值。
+运行 `moon run .`，输出 `1`。两个矩形只在点 `(10, 10)` 接触，查询仍能找到已插入的矩形。应用处理外部输入时应捕获 `RBushError` 和载荷解码错误。移动条目须先用旧坐标删除，再插入新值。
 
 [完整 API](pkg.generated.mbti) · [上游对照与契约](docs/COMPATIBILITY.md) · [使用场景](docs/USAGE.md)
 
@@ -57,7 +61,7 @@ moon run examples/editor
 moon test
 ```
 
-示例分别演示视口更新、阻挡回退与成功移动、拖动后保存和重新打开编辑。22 项公开测试覆盖四后端。上游对照包含 81 个场景、2428 次操作，核对查询结果与最终树结构。[验证范围与复现](docs/TESTING.md)
+示例分别演示视口更新、阻挡回退与成功移动、拖动后保存和重新打开编辑。四个后端运行相同的 23 项测试。上游对照包含 81 个场景、2428 次操作，核对查询结果与最终树结构。[验证范围与复现](docs/TESTING.md)
 
 ## 许可
 
